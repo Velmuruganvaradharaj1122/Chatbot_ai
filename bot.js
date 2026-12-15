@@ -46,7 +46,11 @@ function appendMessage(sender, text) {
 
   const message = document.createElement("div");
   message.className = `message ${sender}`; // ✅ Matches CSS: .message.bot or .message.user
-  message.innerHTML = `<strong>${sender === "bot" ? "Bot" : "You"}:</strong> ${text} <span>${time}</span>`;
+  const label = document.createElement("strong");
+  label.textContent = sender === "bot" ? "Bot:" : "You:";
+  const stamp = document.createElement("span");
+  stamp.textContent = time;
+  message.append(label, document.createTextNode(" " + text + " "), stamp);
   chatBox.appendChild(message);
   chatBox.scrollTop = chatBox.scrollHeight;
 }
@@ -109,7 +113,8 @@ function exportChat() {
   link.download = "chat_history.txt";
   document.body.appendChild(link); // Ensure it's in DOM
   link.click();
-  document.body.removeChild(link); // Clean up
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000); // Clean up
 }
 
 
